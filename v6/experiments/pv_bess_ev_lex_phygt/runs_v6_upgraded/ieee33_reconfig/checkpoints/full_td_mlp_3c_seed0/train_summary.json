@@ -1,0 +1,131 @@
+{
+  "feeder": 33,
+  "enable_reconfig": true,
+  "alg": "full_td_mlp_3c",
+  "seed": 0,
+  "actor_params": 619976,
+  "ac_critic_params": 2251780,
+  "critic_params": 2855430,
+  "best_val_episode": 18,
+  "v_hat_rmse_pu_final": null,
+  "pl_edge_mae_kw_final": null,
+  "elapsed_sec": 1047.99,
+  "val_history": [
+    {
+      "daily_total_obj": -94.27150103077292,
+      "viol_step_pct": 14.0625,
+      "bus_viol_pct": 1.2231691919191916,
+      "daily_viol_pu": 0.171937495470047,
+      "daily_ploss_mwh": 1.9885672515956685,
+      "daily_tou_bill_usd": 1554.5691611468935,
+      "daily_inv_adj_tou_usd": 1554.5691611468935,
+      "daily_raw_tou_usd": 1541.5205289268563,
+      "terminal_soc_mean": 0.34067603945732117,
+      "peak_import_mw": 2.484459167775981,
+      "episode": 6,
+      "v_hat_rmse_pu": null,
+      "pl_edge_mae_kw": null
+    },
+    {
+      "daily_total_obj": -72.87180661596358,
+      "viol_step_pct": 14.84375,
+      "bus_viol_pct": 1.2626262626262619,
+      "daily_viol_pu": 0.1595878005027771,
+      "daily_ploss_mwh": 1.607918911089655,
+      "daily_tou_bill_usd": 1487.2025590289163,
+      "daily_inv_adj_tou_usd": 1487.2025590289163,
+      "daily_raw_tou_usd": 1466.2095604043316,
+      "terminal_soc_mean": 0.24367520213127136,
+      "peak_import_mw": 2.4791073535493524,
+      "episode": 12,
+      "v_hat_rmse_pu": null,
+      "pl_edge_mae_kw": null
+    },
+    {
+      "daily_total_obj": -60.761132165789604,
+      "viol_step_pct": 3.6458333333333335,
+      "bus_viol_pct": 0.2604166666666667,
+      "daily_viol_pu": 0.01200266182422638,
+      "daily_ploss_mwh": 1.524194564204663,
+      "daily_tou_bill_usd": 1468.1517413419197,
+      "daily_inv_adj_tou_usd": 1468.1517413419197,
+      "daily_raw_tou_usd": 1443.9317898136337,
+      "terminal_soc_mean": 0.20427407324314117,
+      "peak_import_mw": 2.1574404839620342,
+      "episode": 18,
+      "v_hat_rmse_pu": null,
+      "pl_edge_mae_kw": null
+    },
+    {
+      "daily_total_obj": -55.462153412401676,
+      "viol_step_pct": 4.166666666666667,
+      "bus_viol_pct": 0.220959595959596,
+      "daily_viol_pu": 0.009936407208442688,
+      "daily_ploss_mwh": 1.426618317491375,
+      "daily_tou_bill_usd": 1450.2939533400784,
+      "daily_inv_adj_tou_usd": 1450.2939533400784,
+      "daily_raw_tou_usd": 1422.753319495701,
+      "terminal_soc_mean": 0.1637285202741623,
+      "peak_import_mw": 2.2170665313564086,
+      "episode": 24,
+      "v_hat_rmse_pu": null,
+      "pl_edge_mae_kw": null
+    }
+  ],
+  "test_eval": {
+    "best_val": {
+      "selected_episode": 18,
+      "scheduled_smartgrid": {
+        "daily_total_obj": -60.685951974242926,
+        "viol_step_pct": 4.296875,
+        "bus_viol_pct": 0.31960227272727276,
+        "daily_viol_pu": 0.018160447478294373,
+        "daily_ploss_mwh": 1.516991398355458,
+        "daily_tou_bill_usd": 1469.4513072636612,
+        "daily_inv_adj_tou_usd": 1469.4513072636612,
+        "daily_raw_tou_usd": 1444.5807425321461,
+        "terminal_soc_mean": 0.19633009284734726,
+        "peak_import_mw": 2.204638525453504
+      },
+      "unseen_contingency_topo": {
+        "daily_total_obj": -103.14137205854058,
+        "viol_step_pct": 20.442708333333332,
+        "bus_viol_pct": 2.0399305555555527,
+        "daily_viol_pu": 0.37365032732486725,
+        "daily_ploss_mwh": 2.01592720815097,
+        "daily_tou_bill_usd": 1492.5193012209852,
+        "daily_inv_adj_tou_usd": 1492.5193012209852,
+        "daily_raw_tou_usd": 1468.1216295851523,
+        "terminal_soc_mean": 0.2021041065454483,
+        "peak_import_mw": 2.2193903231104173
+      }
+    },
+    "final_ep": {
+      "selected_episode": 24,
+      "scheduled_smartgrid": {
+        "daily_total_obj": -55.184986932203174,
+        "viol_step_pct": 5.208333333333333,
+        "bus_viol_pct": 0.2722537878787879,
+        "daily_viol_pu": 0.013355441391468048,
+        "daily_ploss_mwh": 1.4182081554026809,
+        "daily_tou_bill_usd": 1451.6075780812907,
+        "daily_inv_adj_tou_usd": 1451.6075780812907,
+        "daily_raw_tou_usd": 1423.0870034891727,
+        "terminal_soc_mean": 0.1517634242773056,
+        "peak_import_mw": 2.2219982919335735
+      },
+      "unseen_contingency_topo": {
+        "daily_total_obj": -92.09691806230694,
+        "viol_step_pct": 16.927083333333332,
+        "bus_viol_pct": 1.503314393939392,
+        "daily_viol_pu": 0.24270903319120407,
+        "daily_ploss_mwh": 1.9322484114672989,
+        "daily_tou_bill_usd": 1476.0912627674284,
+        "daily_inv_adj_tou_usd": 1476.0912627674284,
+        "daily_raw_tou_usd": 1447.9599903622502,
+        "terminal_soc_mean": 0.15651679784059525,
+        "peak_import_mw": 2.2098056065192395
+      }
+    }
+  }
+}

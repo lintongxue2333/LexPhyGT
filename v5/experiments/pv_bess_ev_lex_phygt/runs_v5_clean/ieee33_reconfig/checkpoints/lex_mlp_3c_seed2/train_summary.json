@@ -1,0 +1,94 @@
+{
+  "feeder": 33,
+  "enable_reconfig": true,
+  "alg": "lex_mlp_3c",
+  "seed": 2,
+  "actor_params": 621512,
+  "critic_params": 1727236,
+  "best_val_episode": 18,
+  "v_hat_rmse_pu_final": null,
+  "pl_edge_mae_kw_final": null,
+  "elapsed_sec": 796.16,
+  "val_history": [
+    {
+      "daily_total_obj": -77.96603418886662,
+      "viol_step_pct": 0.2604166666666667,
+      "bus_viol_pct": 0.023674242424242428,
+      "daily_viol_pu": 0.0005751252174377441,
+      "daily_ploss_mwh": 1.6673937239102088,
+      "daily_tou_bill_usd": 1765.254175351406,
+      "peak_import_mw": 2.533606945315796,
+      "episode": 6,
+      "v_hat_rmse_pu": null,
+      "pl_edge_mae_kw": null
+    },
+    {
+      "daily_total_obj": -62.46198067814112,
+      "viol_step_pct": 0.78125,
+      "bus_viol_pct": 0.02367424242424242,
+      "daily_viol_pu": 0.0017996132373809814,
+      "daily_ploss_mwh": 1.3880232296942268,
+      "daily_tou_bill_usd": 1697.3246095912348,
+      "peak_import_mw": 2.536916807905243,
+      "episode": 12,
+      "v_hat_rmse_pu": null,
+      "pl_edge_mae_kw": null
+    },
+    {
+      "daily_total_obj": -60.91671194881201,
+      "viol_step_pct": 0.2604166666666667,
+      "bus_viol_pct": 0.023674242424242428,
+      "daily_viol_pu": 0.00017642974853515625,
+      "daily_ploss_mwh": 1.3572444608143996,
+      "daily_tou_bill_usd": 1697.6431342345895,
+      "peak_import_mw": 2.530124827774216,
+      "episode": 18,
+      "v_hat_rmse_pu": null,
+      "pl_edge_mae_kw": null
+    }
+  ],
+  "test_eval": {
+    "best_val": {
+      "selected_episode": 18,
+      "scheduled_smartgrid": {
+        "daily_total_obj": -60.84620707761496,
+        "viol_step_pct": 0.0,
+        "bus_viol_pct": 0.0,
+        "daily_viol_pu": 0.0,
+        "daily_ploss_mwh": 1.3539154949539807,
+        "daily_tou_bill_usd": 1701.384223278915,
+        "peak_import_mw": 2.532723835604145
+      },
+      "unseen_contingency_topo": {
+        "daily_total_obj": -78.90245915483683,
+        "viol_step_pct": 11.328125,
+        "bus_viol_pct": 1.2705176767676758,
+        "daily_viol_pu": 0.30012044310569763,
+        "daily_ploss_mwh": 1.4276324674865464,
+        "daily_tou_bill_usd": 1691.7563858191165,
+        "peak_import_mw": 2.5171570201868576
+      }
+    },
+    "final_ep": {
+      "selected_episode": 18,
+      "scheduled_smartgrid": {
+        "daily_total_obj": -60.84620707761496,
+        "viol_step_pct": 0.0,
+        "bus_viol_pct": 0.0,
+        "daily_viol_pu": 0.0,
+        "daily_ploss_mwh": 1.3539154949539807,
+        "daily_tou_bill_usd": 1701.384223278915,
+        "peak_import_mw": 2.532723835604145
+      },
+      "unseen_contingency_topo": {
+        "daily_total_obj": -78.90245915483683,
+        "viol_step_pct": 11.328125,
+        "bus_viol_pct": 1.2705176767676758,
+        "daily_viol_pu": 0.30012044310569763,
+        "daily_ploss_mwh": 1.4276324674865464,
+        "daily_tou_bill_usd": 1691.7563858191165,
+        "peak_import_mw": 2.5171570201868576
+      }
+    }
+  }
+}
