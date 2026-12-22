@@ -1,0 +1,310 @@
+{
+  "legacy_gen96_forensics": {
+    "source_origin": "Env.py line 141 (`name='IBVR'`, Qiong Liu et al. One-Step Two-Critic VVC workspace): composite Inverter-Based Variable Renewable (mixed Wind + PV) single-day 96-slot template tiled 401 times (`38,496` steps) with `Uniform[0.8, 1.2]` per-inverter perturbation.",
+    "shape": [
+      38496
+    ],
+    "total_days_tiled": 401,
+    "identical_days_to_day0": 401,
+    "nighttime_00h_to_05h45_range_pu": [
+      -0.0018949076543552505,
+      0.3669000476578811
+    ],
+    "negative_slot_indices_in_day": [
+      6
+    ],
+    "negative_slot_time": "01:30 (slot 6)",
+    "negative_value_pu": -0.0018949076543552505,
+    "two_gen_files": {
+      "two33gen.npy": {
+        "shape": [
+          38496,
+          3
+        ],
+        "sha256": "5dff4d92d5093342d0104fd198437b2f2ff3e0f9e6f5e41da40e09a994fc6286",
+        "min": -0.002273034285376987,
+        "max": 1.199991246693744,
+        "negative_entries": 1203,
+        "negative_slot_of_day": [
+          6
+        ]
+      },
+      "two69gen.npy": {
+        "shape": [
+          38496,
+          4
+        ],
+        "sha256": "d01c8c5e38ccfe08ff03e30d95cfb7ad11361c46cac973ee32daf2c5eaa350b8",
+        "min": -0.002273397907477249,
+        "max": 1.1997940380145207,
+        "negative_entries": 1604,
+        "negative_slot_of_day": [
+          6
+        ]
+      },
+      "two118gen.npy": {
+        "shape": [
+          38496,
+          8
+        ],
+        "sha256": "bdc84cfd2579d6f6fa5197ad6c05c32ee98750deaffc7f63fc295dcd777c04dc",
+        "min": -0.002273752390002009,
+        "max": 1.1999994757638395,
+        "negative_entries": 3208,
+        "negative_slot_of_day": [
+          6
+        ]
+      }
+    },
+    "nonnegative_clamp_sensitivity_on_frozen_v7_phygt": {
+      "ieee118_main_vm_zero": {
+        "scheduled_viol_pct_nonneg": {
+          "mean": 0.0,
+          "std": 0.0,
+          "per_seed": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "scheduled_ploss_mwh_nonneg": {
+          "mean": 5.611073461483466,
+          "std": 0.2571656077028015,
+          "per_seed": [
+            5.535999928950332,
+            5.431095307401847,
+            5.64012271646061,
+            5.3592047217534855,
+            6.088944632851053
+          ]
+        },
+        "scheduled_max_abs_ploss_diff_vs_raw_v7": 0.00016464150394313037,
+        "unseen_viol_pct_nonneg": {
+          "mean": 0.0,
+          "std": 0.0,
+          "per_seed": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "unseen_ploss_mwh_nonneg": {
+          "mean": 5.643254953308497,
+          "std": 0.26818585381848314,
+          "per_seed": [
+            5.571044856333174,
+            5.439519481093157,
+            5.656074284837814,
+            5.401914749236312,
+            6.147721395042026
+          ]
+        },
+        "unseen_max_abs_ploss_diff_vs_raw_v7": 0.00016450302791781723
+      },
+      "ieee118_targeted_vm_prev": {
+        "scheduled_viol_pct_nonneg": {
+          "mean": 0.0,
+          "std": 0.0,
+          "per_seed": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "scheduled_ploss_mwh_nonneg": {
+          "mean": 5.577257411705796,
+          "std": 0.17457539590281562,
+          "per_seed": [
+            5.342991243582219,
+            5.5232361272210255,
+            5.479347484535538,
+            5.698164184956113,
+            5.842548018234083
+          ]
+        },
+        "scheduled_max_abs_ploss_diff_vs_raw_v7": 0.0001624664873816073,
+        "unseen_viol_pct_nonneg": {
+          "mean": 0.0,
+          "std": 0.0,
+          "per_seed": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "unseen_ploss_mwh_nonneg": {
+          "mean": 5.5897200126899405,
+          "std": 0.17906413304998545,
+          "per_seed": [
+            5.357386763120303,
+            5.528491202450823,
+            5.483189464954194,
+            5.714912098948844,
+            5.86462053397554
+          ]
+        },
+        "unseen_max_abs_ploss_diff_vs_raw_v7": 0.00016464584041386843
+      }
+    }
+  },
+  "empirical_366d_gene_pu_forensics": {
+    "source_origin": "Root workspace `gene_pu.npy` & `load_pu.npy` (`8,784 = 366 x 24` hourly full-year empirical PV & load records; `prepare_annual_revision_profiles.py`). Raw\u591c\u95f4 `-0.0012 p.u.` reflects inverter standby tare loss and is clamped to `0.0000 MW`.",
+    "hourly_shape": [
+      366,
+      24
+    ],
+    "distinct_empirical_days": 366,
+    "raw_hourly_min_max": [
+      -0.012839999999999999,
+      1.1367933333333333
+    ],
+    "daily_peak_pv_percentiles_p10_p50_p90_max": [
+      0.268515,
+      0.7974466666666666,
+      1.0083766666666667,
+      1.1367933333333333
+    ]
+  },
+  "strict_tree_topology_audit_0_to_4": {
+    "ieee33": {
+      "topologies_0_to_4": [
+        {
+          "topo_id": 0,
+          "active_edges": 32,
+          "is_strict_tree": true
+        },
+        {
+          "topo_id": 1,
+          "active_edges": 32,
+          "is_strict_tree": true
+        },
+        {
+          "topo_id": 2,
+          "active_edges": 32,
+          "is_strict_tree": true
+        },
+        {
+          "topo_id": 3,
+          "active_edges": 32,
+          "is_strict_tree": true
+        },
+        {
+          "topo_id": 4,
+          "active_edges": 32,
+          "is_strict_tree": true
+        }
+      ],
+      "new_topo4_detail": {
+        "topo_id": 4,
+        "closed_tie_line_idx": 35,
+        "closed_tie_buses": [
+          17,
+          32
+        ],
+        "opened_sec_line_idx": 31,
+        "opened_sec_buses": [
+          31,
+          32
+        ],
+        "active_branches": 32,
+        "is_strict_tree": true
+      }
+    },
+    "ieee69": {
+      "topologies_0_to_4": [
+        {
+          "topo_id": 0,
+          "active_edges": 68,
+          "is_strict_tree": true
+        },
+        {
+          "topo_id": 1,
+          "active_edges": 68,
+          "is_strict_tree": true
+        },
+        {
+          "topo_id": 2,
+          "active_edges": 68,
+          "is_strict_tree": true
+        },
+        {
+          "topo_id": 3,
+          "active_edges": 68,
+          "is_strict_tree": true
+        },
+        {
+          "topo_id": 4,
+          "active_edges": 68,
+          "is_strict_tree": true
+        }
+      ],
+      "new_topo4_detail": {
+        "topo_id": 4,
+        "closed_tie_line_idx": 71,
+        "closed_tie_buses": [
+          49,
+          58
+        ],
+        "opened_sec_line_idx": 57,
+        "opened_sec_buses": [
+          57,
+          58
+        ],
+        "active_branches": 68,
+        "is_strict_tree": true
+      }
+    },
+    "ieee118": {
+      "topologies_0_to_4": [
+        {
+          "topo_id": 0,
+          "active_edges": 117,
+          "is_strict_tree": true
+        },
+        {
+          "topo_id": 1,
+          "active_edges": 117,
+          "is_strict_tree": true
+        },
+        {
+          "topo_id": 2,
+          "active_edges": 117,
+          "is_strict_tree": true
+        },
+        {
+          "topo_id": 3,
+          "active_edges": 117,
+          "is_strict_tree": true
+        },
+        {
+          "topo_id": 4,
+          "active_edges": 117,
+          "is_strict_tree": true
+        }
+      ],
+      "new_topo4_detail": {
+        "topo_id": 4,
+        "closed_tie_line_idx": 120,
+        "closed_tie_buses": [
+          107,
+          112
+        ],
+        "opened_sec_line_idx": 111,
+        "opened_sec_buses": [
+          111,
+          112
+        ],
+        "active_branches": 117,
+        "is_strict_tree": true
+      }
+    }
+  }
+}
