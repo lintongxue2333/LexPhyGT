@@ -1,42 +1,62 @@
 # Lex-PhyGT-3C v5
 
-Research implementation for coordinated active and reactive power control in reconfigurable distribution networks.
+[Version comparison and metric definitions](../README.md)
 
-Use Python 3.11 and install PyTorch separately with `python -m pip install torch`. For GPU execution, use a CUDA-enabled PyTorch build compatible with the machine. The dependency file specifies minimum versions. Run commands from this directory.
+## Install the environment
+
+Run from LexPhyGT/v5. Python 3.11 is recommended. The dependency file specifies minimum versions. Install PyTorch separately, using a CUDA-enabled build compatible with the machine for GPU execution.
 
 ```sh
+python -m venv .venv
+```
+
+Activate with `.\.venv\Scripts\Activate.ps1` in Windows PowerShell or `source .venv/bin/activate` on Linux/macOS, then run:
+
+```sh
+python -m pip install torch
 python -m pip install -r requirements.txt
+python -c "import torch; print(torch.__version__, torch.cuda.is_available())"
+```
+
+## Evaluate supplied results and models
+
+```sh
 python scripts/verify_environment.py
 python scripts/print_results.py
 python scripts/generate_figures.py
 python scripts/re_eval_checkpoints_bills_soc.py
 ```
 
-Experiments and checkpoints are stored under experiments/pv_bess_ev_lex_phygt.
-Training scripts reuse existing train_summary.json files. Use a separate output directory for independent training.
+The verification script checks environment and model consistency and prints ALL CHECKS PASSED. Tables are printed to the terminal. Figures are written to experiments/pv_bess_ev_lex_phygt/figures/. Existing images at the same paths are regenerated.
 
-## Independent training
+The replay command loads validation-selected models for the 75 main experiments and evaluates scheduled switching. It prints 15 method/network summaries and checks inventory-adjusted bills against per-run summaries. The targeted and held-out-topology evaluations are produced by the training scripts and recorded in the result JSON files.
 
-Create a working copy of this version outside the repository. In the copy, move the existing `experiments/pv_bess_ev_lex_phygt/runs_v5_clean` and `experiments/pv_bess_ev_lex_phygt/runs_ieee118_targeted` directories to an archive location. This gives training empty output locations while retaining the supplied datasets. Existing train_summary.json files cause runs to be skipped.
+## Train the 100 main and targeted runs from initialization
 
-From the working copy root, run the two commands below. They select GPU 0 and a single worker. Each experiment trains for 18 episodes. Scripts use CPU when CUDA is unavailable.
+Make a working copy of this version. In that copy, move both existing result directories to an archive location outside the experiment directory:
+
+- experiments/pv_bess_ev_lex_phygt/runs_v5_clean
+- experiments/pv_bess_ev_lex_phygt/runs_ieee118_targeted
+
+The training scripts recreate these directories. Existing train_summary.json files cause completed runs to be reused. Keep the input arrays in the version root.
+
+From the working copy root, run:
 
 ```sh
 python experiments/pv_bess_ev_lex_phygt/run_lex_phygt_benchmark.py --gpus 0 --max-workers 1
 python experiments/pv_bess_ev_lex_phygt/run_ieee118_targeted_ablations.py --gpus 0 --max-workers 1
 ```
 
-The commands execute 75 main runs and 25 targeted runs. Completed runs are reused on restart. Interrupted runs without a summary restart training. After both suites finish, run the verification, table, figure and replay commands above.
+These commands use one worker on GPU 0 and train 75 main runs followed by 25 targeted runs. The default training length is 18 episodes. Main scripts use CPU when CUDA is unavailable. Restarting a batch reuses complete summaries and retrains unfinished runs from initialization.
 
-## Outputs
+After both commands finish, rerun the evaluation commands above to inspect the new results.
 
-Paths are relative to experiments/pv_bess_ev_lex_phygt.
+## Locate outputs
 
-- `runs_v5_clean/lex_phygt_3feeder_results.json` contains the main aggregate results.
-- `runs_ieee118_targeted/ieee118_targeted_ablation_results.json` contains the targeted aggregate results.
-- Each scenario's `checkpoints/<method>_seed<N>/train_summary.json` stores validation history and test metrics.
-- The same directory holds `ckpt_ep*.pt` files. Read best_val_episode to select the validation checkpoint. Use ckpt_ep18.pt for the fixed endpoint.
-- Batch execution creates logs under each result directory's logs folder.
-- Verification prints ALL CHECKS PASSED. Result tables are printed to the terminal. Figures are written to figures/. Replay prints 15 method/network summaries covering 75 runs.
+Paths below are relative to experiments/pv_bess_ev_lex_phygt/.
 
-[Version comparison, protocol and metric definitions](../README.md)
+- runs_v5_clean/lex_phygt_3feeder_results.json contains main-suite aggregates.
+- runs_ieee118_targeted/ieee118_targeted_ablation_results.json contains targeted-suite aggregates.
+- runs_*/logs/ contains logs from local batch execution.
+- runs_*/scenario/checkpoints/method_seedN/train_summary.json contains validation history and evaluations.
+- ckpt_ep*.pt files in each run directory contain model states. Read best_val_episode to select the validation checkpoint, or use ckpt_ep18.pt for the fixed endpoint.
